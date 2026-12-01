@@ -294,6 +294,18 @@ I then replaced `192.168.1.254` in the modem's DNS server box with `192.168.1.18
 
 **Other devices:** Pi-hole's device list showed devices I never touched, which means they picked up the setting from the modem. One was a Sony games console, identified by the maker shown for its hardware address and by the time it was switched on. The person using it said it worked normally. Another, probably a Fire TV stick, appeared with an Amazon maker label and a lookup for a Fire TV domain. Both identifications are working guesses, not confirmed.
 
+### 23. Checked the device list six days later
+
+On 2026-11-30 I opened Pi-hole's device list (the Network page) to see which devices had switched. It showed 16 rows. Two of them are the Pi itself, so 14 are other devices. In the picture I covered the hardware addresses, some device names and the Pi's own IPv6 addresses.
+
+![Pi-hole's device list on 2026-11-30](images/pihole-network-clients.png)
+
+- **Seven devices were green with a tick,** meaning they had asked Pi-hole within the last day: the probable Fire TV stick (41,739 queries, the most), a TV (named `LGwebOSTV` in the list, 38,615 queries), the Sony games console from step 22, three phones (mine and two others I never touched), and one device with no name. I do not know what the unnamed one is.
+- **Seven devices were orange,** meaning their last query was more than a day ago. Two are explained: my PC (the VPN overrides Pi-hole, step 17) and DC01 (its forwarder is the modem, step 20). The other five are an Inspiron laptop, a device named `Computerhausen`, an Xbox, a Pixel phone and an iPhone. As far as I know none of them had been in use on the home Wi-Fi in the last day, so the list cannot tell me whether they use Pi-hole.
+- **No row was red.** The page's colour key uses red for a device that does not use Pi-hole.
+
+Six days after the modem change, the TV, the Fire TV stick, the console and three phones were using Pi-hole, and nobody at home had reported a problem. This does not prove every device is covered. A device that is off or away cannot show that it uses Pi-hole, and the two identifications in step 22 are still guesses.
+
 ## How I checked it (Part 2)
 
 | Check | Command | Good result | What I got |
