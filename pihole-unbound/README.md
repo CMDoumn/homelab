@@ -321,7 +321,7 @@ Six days after the modem change, the TV, the Fire TV stick, the console and thre
 | Lab name through the Pi after the rule | same lookup, asking `192.168.1.189` | `192.168.1.55` | `192.168.1.55` |
 | Lab login directions through the Pi | `nslookup -type=SRV _ldap._tcp.dc._msdcs.homelab.internal 192.168.1.189` | `dc01.homelab.internal`, port 389 | priority 0, weight 100, port 389, `dc01.homelab.internal`, `192.168.1.50` |
 | PC got the Pi from the modem | `netsh interface ip show dnsservers name="Wi-Fi 2"` | `192.168.1.189` via DHCP | `192.168.1.189` via DHCP |
-| Phone's page lookups reach Pi-hole | load a made-up name in the phone's browser, search the Query Log | a row | rows for `pitest4417.example.com` |
+| Other devices switched (2026-11-30) | Pi-hole admin page, Network (device list) | green rows with a tick, no red rows | 7 green with a tick, 7 orange (last query over a day ago), no red (step 23) |
 
 ## What went wrong (Part 2)
 
@@ -336,7 +336,7 @@ Six days after the modem change, the TV, the Fire TV stick, the console and thre
 
 - **The VPN on my PC overrides Pi-hole.** Confirmed, and not fixed.
 - **The Pi is now the household's only DNS server.** If it is off or loses Wi-Fi, devices that use it lose lookups until the modem's DNS box is changed back, which can only be done from home. I did not switch the Pi off to test this. Its Wi-Fi signal read 100 in one snapshot, which says nothing about days. A USB-to-Ethernet adapter or moving Pi-hole to a wired Pi are ideas I have not tried.
-- **Not every device has switched yet.** The lease is 24 hours, so devices that are off or asleep switch when they renew or reconnect.
+- **Not every device is confirmed.** On 2026-11-30, seven devices had asked Pi-hole within the last day, and seven had not, two of them explained (step 23). The lease is 24 hours, so devices that are off or asleep switch when they renew or reconnect. I do not know whether the other five (an Inspiron laptop, `Computerhausen`, an Xbox, a Pixel phone and an iPhone) use Pi-hole.
 - **IPv6 is still open.** The modem still announces itself as an IPv6 DNS server, and I do not know which devices use it. I considered switching IPv6 off on the modem and decided not to without evidence.
 - **The phone's delay is unexplained** (step 22).
 - **The lab is not covered,** and the loop worry in step 20 is untested.
