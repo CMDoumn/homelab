@@ -81,5 +81,6 @@ The Settings tab in Group Policy Management was blocked by Windows Server's Inte
 - [Endpoint management](../endpoint-management/)
 - [File server](../file-server/)
 - DNS filtering that passes the lab's `homelab.internal` names to this domain controller: [Pi-hole + Unbound](../pihole-unbound/README.md)
+- Lab firewall that passes the `homelab.internal` names to this domain controller: [OPNsense firewall and lab network](../opnsense/README.md)
 
 *Passwords, product keys, serial numbers, hardware addresses, and internet addresses tied to my home connection are not shown.*
