@@ -356,7 +356,7 @@ Six days after the modem change, the TV, the Fire TV stick, the console and thre
 ## Related projects
 
 * Admin workstation: [custom-built PC](../custom-pc/README.md)
-* Raspberry Pi Hardware: [Raspberry Pi 4 and Pi Zero 2 W](raspberry-pi/README.md)
+* Raspberry Pi Hardware: [Raspberry Pi 4 and Pi Zero 2 W](../raspberry-pi/README.md)
 * WireGuard: [WireGuard remote access](../wireguard/README.md)
 * Lab domain (DC01, which provides the `homelab.internal` names): [Windows Server and Active Directory](../windows-server-ad/README.md)
 * Lab firewall (the lab is not behind Pi-hole; OPNsense gives it its own DNS): [OPNsense firewall and lab network](../opnsense/README.md)
