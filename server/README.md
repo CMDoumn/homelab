@@ -123,6 +123,7 @@ Lesson: test an address with ping before relying on it.
 * Help Desk: [Help desk (GLPI)](../help-desk/README.md)
 * Endpoint management: [Windows Update and software deployment through Group Policy](../endpoint-management/README.md)
 * WireGuard: [WireGuard remote access](../wireguard/README.md); a tunnel on a Pi that lets my phone reach this server's login page from mobile data.
+* OPNsense: [OPNsense firewall and lab network](../opnsense/README.md); a VM on this server that sits between the home network and an isolated lab bridge (`vmbr1`).
 
 \*Serial numbers, hardware addresses, and labels have been removed or covered in the images. IP addresses are private (home network) addresses.
 
