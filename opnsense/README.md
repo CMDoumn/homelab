@@ -157,3 +157,4 @@ Snapshots on `opnsense01`: `after_install`, `after_dns`, `after_firewall_rule`, 
 - [Proxmox server](../server/README.md): the host and the bridges this runs on.
 - [Pi-hole and Unbound](../pihole-unbound/README.md): the home network's DNS, which this lab does not use.
 - [Windows Server and Active Directory](../windows-server-ad/README.md): DC01 and the `homelab.internal` domain the lab forwards to.
+- [Network documentation](../network-documentation/README.md): the IP plan, subnetting, network map and packet captures for all three networks.
