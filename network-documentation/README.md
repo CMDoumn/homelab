@@ -187,8 +187,6 @@ NordVPN overrides Pi-hole on my PC, so I disconnected it first. I filtered with 
 
 **A cut-off line.** `ps ax | grep "[d]nsmasq"` stopped at 80 columns, right at `-C /`, so the configuration file's path was missing. Adding a second `w` (`ps axww`) removed the limit.
 
-**A typo caught by reading back.** I first typed the Pi-hole address from the `nslookup` output as 198.168.1.189. Reading the line back digit by digit showed it was 192.168.1.189.
-
 ## Limits
 
 - **Reservation not tested:** I did not try to get another device to ask for 192.168.1.100, so I can't show that the modem now refuses it.
@@ -217,7 +215,7 @@ NordVPN overrides Pi-hole on my PC, so I disconnected it first. I filtered with 
 
 ## Related projects
 
-- [Proxmox server](https://github.com/CMDoumn/homelab/blob/main/server/README.md): the host that every VM here runs on.
+- [Proxmox server](../server/README.md): the host that every VM here runs on.
 - [OPNsense firewall and lab network](https://github.com/CMDoumn/homelab/blob/main/opnsense/README.md): the firewall and the lab network behind it.
 - [Pi-hole and Unbound](https://github.com/CMDoumn/homelab/blob/main/pihole-unbound/README.md): the household DNS server.
 - [WireGuard](https://github.com/CMDoumn/homelab/blob/main/wireguard/README.md): the tunnel for remote access.
