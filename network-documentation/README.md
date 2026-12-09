@@ -216,10 +216,10 @@ NordVPN overrides Pi-hole on my PC, so I disconnected it first. I filtered with 
 ## Related projects
 
 - [Proxmox server](../server/README.md): the host that every VM here runs on.
-- [OPNsense firewall and lab network](https://github.com/CMDoumn/homelab/blob/main/opnsense/README.md): the firewall and the lab network behind it.
-- [Pi-hole and Unbound](https://github.com/CMDoumn/homelab/blob/main/pihole-unbound/README.md): the household DNS server.
-- [WireGuard](https://github.com/CMDoumn/homelab/blob/main/wireguard/README.md): the tunnel for remote access.
-- [Windows Server and Active Directory](https://github.com/CMDoumn/homelab/blob/main/windows-server-ad/README.md): dc01 and the domain.
-- [Endpoint management](https://github.com/CMDoumn/homelab/blob/main/endpoint-management/README.md): wsus01 and client01.
-- [Custom PC](https://github.com/CMDoumn/homelab/blob/main/custom-pc/README.md): the PC the Wireshark captures were taken on.
-- [Raspberry Pi](https://github.com/CMDoumn/homelab/blob/main/raspberry-pi/README.md): the Pi that runs Pi-hole and WireGuard.
+- [OPNsense firewall and lab network](../opnsense/README.md): the firewall and the lab network behind it.
+- [Pi-hole and Unbound](../pihole-unbound/README.md): the household DNS server.
+- [WireGuard](../wireguard/README.md): the tunnel for remote access.
+- [Windows Server and Active Directory](../windows-server-ad/README.md): dc01 and the domain.
+- [Endpoint management](../endpoint-management/README.md): wsus01 and client01.
+- [Custom PC](../custom-pc/README.md): the PC the Wireshark captures were taken on.
+- [Raspberry Pi](../raspberry-pi/README.md): the Pi that runs Pi-hole and WireGuard.
