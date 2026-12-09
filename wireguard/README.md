@@ -174,3 +174,4 @@ Measured with `free -h` on a mostly idle Pi, in `available`:
 - [Pi-hole and Unbound DNS](../pihole-unbound/README.md): runs on the same Pi, and is the first thing I check over the tunnel.
 - [Raspberry Pi 4 and Pi Zero 2 W](../raspberry-pi/README.md): the hardware this runs on.
 - [Proxmox homelab server](../server/README.md): the server the tunnel reaches.
+- [Network documentation](../network-documentation/README.md): the IP plan, subnetting, network map and packet captures for all three networks.
