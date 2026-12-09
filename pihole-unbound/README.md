@@ -360,3 +360,4 @@ Six days after the modem change, the TV, the Fire TV stick, the console and thre
 * WireGuard: [WireGuard remote access](../wireguard/README.md)
 * Lab domain (DC01, which provides the `homelab.internal` names): [Windows Server and Active Directory](../windows-server-ad/README.md)
 * Lab firewall (the lab is not behind Pi-hole; OPNsense gives it its own DNS): [OPNsense firewall and lab network](../opnsense/README.md)
+* [Network documentation](../network-documentation/README.md): the IP plan, subnetting, network map and packet captures for all three networks.
