@@ -54,7 +54,7 @@ Phone (away from home) ---- WireGuard tunnel 10.77.0.0/24 ---- BananaCream
 
 ### The IP plan
 
-| Network | Address | Device | How it is set | How I checked |
+| Network | Address | Device | How it is set | checked |
 |---|---|---|---|---|
 | Home | 192.168.1.254 | home modem | fixed | shown as the gateway on wsus01, client01 and my PC |
 | Home | 192.168.1.40 | opnsense01, WAN side | fixed on the VM | read on the VM |
@@ -172,7 +172,7 @@ NordVPN overrides Pi-hole on my PC, so I disconnected it first. I filtered with 
 | Pi's addresses | `ip -4 -br addr` over SSH | `wlan0` .189, `wg0` 10.77.0.1 | the same |
 | labtest01's address | `ip -4 -br addr` | a 10.10.10.x address | 10.10.10.138/24 |
 | wsus01, client01, my PC | `ipconfig` | fixed .55; two DHCP addresses | .55 /24 gateway .254; .223; .126 |
-| Lab DHCP program and range | `sockstat`, `ps axww`, `grep` on the config file | one DHCP server, .100 to .199 | dnsmasq, `interface=vtnet0`, .100 to .199, 86400 s |
+| Lab DHCP program and range | `sockstat`, `ps axww`, `grep` on the config file, then OPNsense's DHCP ranges page | one DHCP server, .100 to .199 | dnsmasq, `interface=vtnet0`, .100 to .199, 86400 s; the page lists LAN, 10.10.10.100 to 10.10.10.199 |
 | Reservation after the change | modem's Static Leases page | BananaCream and pve | both rows, with the right addresses |
 | DHCP renewal | Wireshark on Wi-Fi 2 | a Request and an ACK with the pool's settings | Request and ACK: .126, 1 day, router .254, DNS .189 |
 | DNS lookup | `nslookup` and Wireshark | answered by Pi-hole | `pi.hole` at 192.168.1.189, four questions answered |
