@@ -183,8 +183,6 @@ NordVPN overrides Pi-hole on my PC, so I disconnected it first. I filtered with 
 
 **The modem's device list was misleading in three ways.** First, it showed the same connection type for the Pi (Wi-Fi only) as for the wired server, so that column does not show how a device is connected. Second, it listed wsus01 under a random Windows-style name, while the machine's own `hostname` command printed `wsus01`. I think it remembered an old name, but I did not confirm that. Third, every fixed-address machine showed `Expires: infinity`, and the server's row still said that after the reservation. I take names and addresses from the devices themselves.
 
-**An empty table.** OPNsense's web page for DHCP ranges (under the dnsmasq settings) was empty, yet dnsmasq clearly had a range, because labtest01 had been handed an address. I don't know why. I used the running configuration file instead.
-
 **A cut-off line.** `ps ax | grep "[d]nsmasq"` stopped at 80 columns, right at `-C /`, so the configuration file's path was missing. Adding a second `w` (`ps axww`) removed the limit.
 
 ## Limits
