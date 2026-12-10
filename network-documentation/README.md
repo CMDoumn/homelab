@@ -136,7 +136,7 @@ Over SSH, `ip -4 -br addr` showed `wlan0` at 192.168.1.189/24 and the tunnel car
 `ip -4 -br addr` on labtest01 showed its card `ens18` at 10.10.10.138/24, the same address as a week earlier.
 
 ### 9. Found out what hands out the lab's addresses
-In the OPNsense shell, `sockstat -4 -l -p 67` lists the programs listening on port 67, where DHCP servers listen. It showed `dnsmasq`. `ps axww | grep "[d]nsmasq"` showed how it was started (`-C /usr/local/etc/dnsmasq.conf`), and a `grep` for the lines that matter in that file showed `interface=vtnet0` and `dhcp-range=tag:vtnet0,10.10.10.100,10.10.10.199,86400`. So the lab's pool is .100 to .199, the lease is 86400 seconds (24 hours), and dnsmasq answers on the lab card only.
+In the OPNsense shell, `sockstat -4 -l -p 67` lists the programs listening on port 67, where DHCP servers listen. It showed `dnsmasq`. `ps axww | grep "[d]nsmasq"` showed how it was started (`-C /usr/local/etc/dnsmasq.conf`), and a `grep` for the lines that matter in that file showed `interface=vtnet0` and `dhcp-range=tag:vtnet0,10.10.10.100,10.10.10.199,86400`. So the lab's pool is .100 to .199, the lease is 86400 seconds (24 hours), and dnsmasq answers on the lab card only. OPNsense's own web page agrees: under **Services**, then **Dnsmasq DNS & DHCP**, then **DHCP ranges**, the list shows Interface LAN, start 10.10.10.100 and end 10.10.10.199.
 
 [![The dnsmasq lines that set the lab's DHCP range.](https://github.com/CMDoumn/homelab/raw/main/network-documentation/images/opnsense-dhcp-config.png)](https://github.com/CMDoumn/homelab/blob/main/network-documentation/images/opnsense-dhcp-config.png)
 
