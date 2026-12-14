@@ -1,6 +1,6 @@
 # Network documentation: IP plan, subnetting, a network map and packet captures
 
-**Status:** Written up 2026-12-08. Most addresses were read from the devices themselves that day. dc01 and glpi01 were checked in the modem's device list only, and the phone's tunnel address comes from my earlier notes. I found one gap (the Proxmox server's fixed address sat inside the modem's DHCP pool with no reservation) and added a reservation. Not done: a DNS diagram, a capture on the lab side, IPv6, and the Pi 4 (not connected yet).
+**Status:** Written up 2026-12-08. Most addresses were read from the devices themselves that day. dc01 and glpi01 were checked in the modem's device list only, and the phone's tunnel address comes from my earlier notes. I found one gap (the Proxmox server's fixed address sat inside the modem's DHCP pool with no reservation) and added a reservation. Not done: a DNS diagram, a capture on the lab side, IPv6, and the Pi 4 (not connected yet). Updated 2026-12-14: added db01, the database server VM (192.168.1.45), which was built after this was written up. Its address was read on the VM, and its DNS setting comes from the installer and was not rechecked.
 
 **Built:** an IP plan for three networks, subnetting worked examples, a network map, a modem reservation for the Proxmox server, and two Wireshark captures (a DHCP renewal and a DNS lookup).
 
@@ -28,6 +28,7 @@ Home network 192.168.1.0/24   (DHCP pool .64 to .253)
         +-- dc01          192.168.1.50
         +-- wsus01        192.168.1.55
         +-- glpi01        192.168.1.60
+        +-- db01          192.168.1.45
         +-- client01      192.168.1.223   (DHCP)
         +-- opnsense01    WAN 192.168.1.40
                 |
@@ -58,6 +59,7 @@ Phone (away from home) ---- WireGuard tunnel 10.77.0.0/24 ---- BananaCream
 |---|---|---|---|---|
 | Home | 192.168.1.254 | home modem | fixed | shown as the gateway on wsus01, client01 and my PC |
 | Home | 192.168.1.40 | opnsense01, WAN side | fixed on the VM | read on the VM |
+| Home | 192.168.1.45 | db01 | fixed on the VM, outside the DHCP pool, so no reservation is needed | read on the VM |
 | Home | 192.168.1.50 | dc01 | fixed | modem's device list only (the name matched) |
 | Home | 192.168.1.55 | wsus01 | fixed | read on the machine |
 | Home | 192.168.1.60 | glpi01 | fixed | modem's device list only (the name matched) |
@@ -78,6 +80,7 @@ Phone (away from home) ---- WireGuard tunnel 10.77.0.0/24 ---- BananaCream
 | Pi-hole | Unbound on the Pi itself for internet names, and dc01 (192.168.1.50) for `homelab.internal` | in the Pi-hole project, not rechecked |
 | dc01 | the modem, 192.168.1.254, as its forwarder | in the Active Directory project, not rechecked |
 | client01 and wsus01 | dc01 | set in earlier projects, not rechecked |
+| db01 | the modem, 192.168.1.254, typed into the Ubuntu installer so it does not depend on the Pi | set in the installer, not rechecked |
 | lab machines | OPNsense, 10.10.10.1, which sends `homelab.internal` to dc01 | in the OPNsense project, not rechecked |
 
 ## Subnetting
@@ -103,7 +106,7 @@ As a paper exercise I split the home network into four /26 blocks. Two more bits
 | 3 | 192.168.1.128 | .129 to .190 | 192.168.1.191 |
 | 4 | 192.168.1.192 | .193 to .254 | 192.168.1.255 |
 
-The Proxmox server (.100) falls in block 2. The modem's pool starts exactly where block 2 starts (.64), and the fixed addresses .40, .50, .55 and .60 are all in block 1. I don't know whether the modem was set up that way on purpose. This was only an exercise. The home network is still one /24.
+The Proxmox server (.100) falls in block 2. The modem's pool starts exactly where block 2 starts (.64), and the fixed addresses .40, .45, .50, .55 and .60 are all in block 1.  I don't know whether the modem was set up that way on purpose. This was only an exercise. The home network is still one /24.
 
 ## How I built it
 
@@ -171,6 +174,7 @@ NordVPN overrides Pi-hole on my PC, so I disconnected it first. I filtered with 
 | Modem's DHCP settings | modem page | pool .64 to .253, 24 h, DNS .189 | the same |
 | Pi's addresses | `ip -4 -br addr` over SSH | `wlan0` .189, `wg0` 10.77.0.1 | the same |
 | labtest01's address | `ip -4 -br addr` | a 10.10.10.x address | 10.10.10.138/24 |
+| db01's address | `ip -4 -br addr` over SSH | 192.168.1.45 on `ens18` | `ens18` at 192.168.1.45/24, read when I built it (see the database server project) |
 | wsus01, client01, my PC | `ipconfig` | fixed .55; two DHCP addresses | .55 /24 gateway .254; .223; .126 |
 | Lab DHCP program and range | `sockstat`, `ps axww`, `grep` on the config file, then OPNsense's DHCP ranges page | one DHCP server, .100 to .199 | dnsmasq, `interface=vtnet0`, .100 to .199, 86400 s; the page lists LAN, 10.10.10.100 to 10.10.10.199 |
 | Reservation after the change | modem's Static Leases page | BananaCream and pve | both rows, with the right addresses |
