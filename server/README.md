@@ -125,7 +125,7 @@ Lesson: test an address with ping before relying on it.
 * WireGuard: [WireGuard remote access](../wireguard/README.md); a tunnel on a Pi that lets my phone reach this server's login page from mobile data.
 * OPNsense: [OPNsense firewall and lab network](../opnsense/README.md); a VM on this server that sits between the home network and an isolated lab bridge (`vmbr1`).
 * Documentation: [Network documentation](../network-documentation/README.md): the IP plan, subnetting, network map and packet captures for all three networks.
-* Database:[Database server](../database-server/README.md): the MariaDB VM (`db01`) that runs on this server, with a lab inventory database.
+* Database: [Database server](../database-server/README.md): the MariaDB VM (`db01`) that runs on this server, with a lab inventory database.
 
-\*Serial numbers, hardware addresses, and labels have been removed or covered in the images. IP addresses are private (home network) addresses.
+\*Serial numbers, hardware addresses, and labels have been removed or covered in the images. IP addresses are private (home network) addresses. Updated December 2026.
 
