@@ -221,3 +221,4 @@ NordVPN overrides Pi-hole on my PC, so I disconnected it first. I filtered with 
 - [Endpoint management](../endpoint-management/README.md): wsus01 and client01.
 - [Custom PC](../custom-pc/README.md): the PC the Wireshark captures were taken on.
 - [Raspberry Pi](../raspberry-pi/README.md): the Pi that runs Pi-hole and WireGuard.
+- [Database server](../database-server/README.md): puts this IP plan into a database and answers questions about it, such as which fixed addresses sit inside a DHCP pool.
