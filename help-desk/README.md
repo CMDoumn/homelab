@@ -99,5 +99,6 @@ Default: deny (incoming), allow (outgoing), disabled (routed)
 
 - [Proxmox homelab server](../server/README.md)
 - [Windows Server Active Directory lab](../windows-server-ad/README.md)
+- [Database server](../database-server/README.md): the database VM where a copy of GLPI's database is planned for SQL reporting (not built yet).
 
 *Passwords, serial numbers, hardware addresses, and internet addresses tied to my home connection are not shown. IP addresses are private (home network) addresses.*
